@@ -30,7 +30,32 @@
 <dialog aria-labelledby="apply-title" class="apply-dialog" dir="rtl" id="membership-dialog"><button aria-label="סגירה" class="application-close">×</button><div class="kicker">APPLICATION FOR MEMBERSHIP</div><h2 id="apply-title">נעים להכיר.</h2><p>ספרו לנו מעט על התפקיד, האתגרים והניסיון שאתם מביאים לקהילה. הגשת מועמדות אינה כרוכה בתשלום.</p><p class="preview-notice">תצוגה מקדימה — אין עדיין שליחת מועמדויות או שמירת פרטים.</p><form id="application"><div class="wizard-fields"><label>שם מלא<input autocomplete="name" name="name" required=""/></label><label>ארגון<input name="company" required=""/></label><label>תפקיד<input name="role" required=""/></label><label>גודל הארגון<select name="size"><option>עד 500 עובדים</option><option>500–2,000</option><option>2,000–10,000</option><option>מעל 10,000</option></select></label><label class="wide">מה מעסיק אותך כיום ברמה האסטרטגית?<textarea name="agenda" rows="2"></textarea></label><label class="wide">איזה ניסיון או פרספקטיבה היית רוצה להביא לשיח העמיתים?<textarea name="contribution" rows="2"></textarea></label><label>דוא״ל מקצועי<input autocomplete="email" name="email" required="" type="email"/></label><label>טלפון<input autocomplete="tel" name="phone" type="tel"/></label></div><p class="fine">דמי חברות שנתיים: ₪12,000, במימון הארגון. ההצטרפות כפופה לאישור התאמה.</p><div class="wizard-buttons"><button onclick="document.getElementById('membership-dialog').close()" type="button">חזרה לאתר</button><button type="submit">המשך (הדגמה)</button></div></form></dialog>
 <script>
 const menu=document.querySelector('.mobilemenu'),navlinks=document.querySelector('.navlinks');menu.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
-const track=document.getElementById('council-track');document.getElementById('council-left').onclick=()=>track.scrollBy({left:-track.clientWidth*.7,behavior:'smooth'});document.getElementById('council-right').onclick=()=>track.scrollBy({left:track.clientWidth*.7,behavior:'smooth'});
+const track=document.getElementById('council-track');
+const councilPrev=document.getElementById('council-right');
+const councilNext=document.getElementById('council-left');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let councilPaused=false;
+function councilStep(direction=1){
+  const first=track.querySelector('.person');
+  if(!first)return;
+  const gap=parseFloat(getComputedStyle(track).gap)||0;
+  const step=first.getBoundingClientRect().width+gap;
+  const max=track.scrollWidth-track.clientWidth;
+  if(max<=2)return;
+  const next=track.scrollLeft+direction*step;
+  if(next>=max-2&&direction>0){track.scrollTo({left:0,behavior:'smooth'});}
+  else if(next<=0&&direction<0){track.scrollTo({left:max,behavior:'smooth'});}
+  else track.scrollBy({left:direction*step,behavior:'smooth'});
+}
+councilPrev.addEventListener('click',()=>councilStep(-1));
+councilNext.addEventListener('click',()=>councilStep(1));
+track.addEventListener('mouseenter',()=>{councilPaused=true});
+track.addEventListener('mouseleave',()=>{councilPaused=false});
+track.addEventListener('focusin',()=>{councilPaused=true});
+track.addEventListener('focusout',()=>{councilPaused=false});
+track.addEventListener('touchstart',()=>{councilPaused=true},{passive:true});
+track.addEventListener('touchend',()=>{setTimeout(()=>{councilPaused=false},3500)},{passive:true});
+setInterval(()=>{if(!councilPaused&&!reducedMotion.matches&&!document.hidden)councilStep(1)},4200);
 const dlg=document.getElementById('membership-dialog');document.querySelectorAll('.apply-trigger').forEach(b=>b.addEventListener('click',()=>{dlg.showModal()}));dlg.querySelector('.application-close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const form=document.getElementById('application');if(form){form.addEventListener('submit',e=>{e.preventDefault();alert('הטופס בתצוגת הדגמה בלבד. חיבור קליטת מועמדויות נדרש לפני הפרסום.');});}
 </script></body></html>
