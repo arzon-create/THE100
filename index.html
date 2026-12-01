@@ -40,27 +40,29 @@ const track=document.getElementById('council-track');
 const councilPrev=document.getElementById('council-right');
 const councilNext=document.getElementById('council-left');
 const councilCards=Array.from(track.querySelectorAll('.person'));
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let councilIndex=0, councilPauseUntil=0;
+let councilIndex=0;
+let councilPauseUntil=0;
+const councilReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 function councilGo(direction=1,manual=false){
   if(councilCards.length<2)return;
-  const visibleCount=Math.max(1,Math.floor(track.clientWidth/(councilCards[0].getBoundingClientRect().width+14)));
+  const cardWidth=councilCards[0].getBoundingClientRect().width;
+  const gap=parseFloat(getComputedStyle(track).columnGap)||14;
+  const visibleCount=Math.max(1,Math.floor((track.clientWidth+gap)/(cardWidth+gap)));
   const maxStart=Math.max(0,councilCards.length-visibleCount);
   if(maxStart===0)return;
   councilIndex=direction>0?(councilIndex>=maxStart?0:councilIndex+1):(councilIndex<=0?maxStart:councilIndex-1);
-  // Native element alignment avoids inconsistent RTL scrollLeft conventions.
-  councilCards[councilIndex].scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'nearest',inline:'start'});
-  if(manual)councilPauseUntil=Date.now()+6500;
+  // scrollLeft is negative in Chromium RTL; use geometry relative to the track.
+  const card=councilCards[councilIndex];
+  const delta=card.getBoundingClientRect().right-track.getBoundingClientRect().right;
+  track.scrollBy({left:delta,behavior:councilReducedMotion.matches?'instant':'smooth'});
+  if(manual)councilPauseUntil=Date.now()+6000;
 }
 councilPrev.addEventListener('click',()=>councilGo(-1,true));
 councilNext.addEventListener('click',()=>councilGo(1,true));
-track.addEventListener('touchstart',()=>{councilPauseUntil=Date.now()+8000},{passive:true});
-track.addEventListener('pointerdown',()=>{councilPauseUntil=Date.now()+6500});
-let councilVisible=false;
-const councilObserver=new IntersectionObserver(entries=>{councilVisible=entries[0].isIntersecting},{threshold:0.15});
-councilObserver.observe(track);
+track.addEventListener('touchstart',()=>{councilPauseUntil=Date.now()+7000},{passive:true});
+track.addEventListener('pointerdown',()=>{councilPauseUntil=Date.now()+6000});
 setInterval(()=>{
-  if(!councilVisible||document.hidden||reducedMotion.matches||Date.now()<councilPauseUntil)return;
+  if(document.hidden||Date.now()<councilPauseUntil)return;
   councilGo(1);
 },3200);
 const dlg=document.getElementById('membership-dialog');document.querySelectorAll('.apply-trigger').forEach(b=>b.addEventListener('click',()=>{dlg.showModal()}));dlg.querySelector('.application-close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
