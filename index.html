@@ -291,7 +291,86 @@ section[id]{scroll-margin-top:108px}
  body:has(#the100-application-dialog[open]) .mobile-apply-bar{display:none}
 }
 @media(prefers-reduced-motion:reduce){.mobile-apply-bar{transition:none}}
-</style></head><body>
+</style><style>
+/* Mobile typography and content-width restoration; scoped, no global text overrides. */
+@media (max-width:700px) {
+  #experience .wrap {padding-left:8%!important;padding-right:8%!important;}
+  #experience h2 {font-size:clamp(27px,7.1vw,34px)!important;line-height:1.28!important;letter-spacing:-.035em!important;max-width:100%;overflow-wrap:normal;}
+  #experience .intro {font-size:clamp(16px,4.2vw,18px)!important;line-height:1.75!important;max-width:100%;}
+  #experience .conversation-topics h3 {font-size:clamp(22px,5.8vw,28px)!important;line-height:1.35!important;}
+  #experience .conversation-topics>p {font-size:15px!important;line-height:1.75!important;}
+  #experience .topics-grid {gap:12px!important;}
+  #experience .topics-grid article {padding:18px 19px!important;}
+  #experience .topics-grid h4 {font-size:17px!important;line-height:1.4!important;}
+  #experience .topics-grid p {font-size:15px!important;line-height:1.65!important;}
+  .mobile-apply-bar {padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px))!important;}
+  .mobile-apply-bar .cta {min-height:48px!important;padding:10px 16px!important;font-size:16px!important;line-height:1.4!important;}
+  body.mobile-apply-visible {padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))!important;}
+}
+</style><style>
+/* THE 100: restore framed light panels on mobile, without changing desktop or form. */
+@media (max-width:700px) {
+  section.light {
+    width:calc(100% - 28px);
+    margin:14px auto 22px;
+    border-radius:18px;
+    overflow:hidden;
+  }
+  section.light > .wrap {
+    padding-left:clamp(20px,6vw,34px)!important;
+    padding-right:clamp(20px,6vw,34px)!important;
+  }
+}
+@media (max-width:380px) {
+  section.light {width:calc(100% - 24px);border-radius:15px;}
+}
+</style><style>
+/* Final Mobile Polish — additive, mobile-only; desktop and application logic untouched. */
+@media (max-width:700px) {
+  /* Consistent optical margins and rhythm for light panels. */
+  section.light {width:calc(100% - 28px);margin:16px auto 24px;border-radius:16px;overflow:clip;}
+  section.light > .wrap {padding-inline:clamp(20px,6vw,28px)!important;padding-block:52px 58px;}
+  /* Maintain readable measures throughout all sections. */
+  main > section:not(.hero) > .wrap {padding-inline:clamp(23px,7vw,32px);}
+  main > section:not(.hero):not(.light) > .wrap {padding-block:58px 62px;}
+  #experience h2 {font-size:clamp(27px,7vw,34px)!important;line-height:1.28!important;}
+  main > section:not(.hero) .intro {font-size:clamp(16px,4.15vw,18px);line-height:1.75;}
+  main > section:not(.hero) h2 {overflow-wrap:break-word;}
+  /* Membership: improve rhythm without touching copy or price. */
+  #membership .included {gap:0;margin:24px 0;}
+  #membership .included article {padding:17px 0 18px;border-top:1px solid rgba(200,173,124,.22);border-bottom:0;}
+  #membership .included article h3 {font-size:18px;line-height:1.48;margin:0 0 6px;}
+  #membership .included article p {font-size:15px;line-height:1.72;}
+  #membership .investment {padding:22px 20px;}
+  #membership .investment-amount {font-size:clamp(1.85rem,8vw,2.15rem);}
+  /* Compact sticky CTA; avoid masking final page content. */
+  .mobile-apply-bar {padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px))!important;}
+  .mobile-apply-bar .cta {min-height:46px!important;padding:9px 14px!important;font-size:15px!important;line-height:1.4!important;}
+  body.mobile-apply-visible {padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;}
+  #membership,#faq {scroll-margin-top:80px;}
+}
+@media (max-width:380px) {
+  section.light {width:calc(100% - 24px);border-radius:15px;}
+  main > section:not(.hero) > .wrap {padding-inline:22px;}
+}
+</style><style>
+/* THE 100 — Mobile section rhythm: spacing only, desktop untouched. */
+@media (max-width:700px) {
+  /* Standard sections: 40px internal breathing room per edge. */
+  main > section:not(.hero):not(#founder-message) > .wrap {
+    padding-block:40px;
+  }
+  /* Light panels retain their framed appearance without excess vertical space. */
+  main > section.light {
+    margin-top:12px;
+    margin-bottom:18px;
+  }
+  main > section.light > .wrap {
+    padding-block:40px!important;
+  }
+}
+</style>
+</head><body>
 <header><nav><a class="brand" href="#top">THE <span>100</span></a><button aria-expanded="false" aria-label="פתיחת תפריט" class="mobilemenu">☰</button><div class="navlinks" id="navlinks"><a href="#experience">החוויה</a><a href="#people">האנשים</a><a href="#value">הערך לאורך השנה</a><a href="#membership">חברות והצטרפות</a><button class="navapply apply-trigger">להגשת מועמדות</button></div></nav></header>
 <main><section class="hero" id="top"><div class="wrap"><div class="kicker">THE EXECUTIVE HR COMMUNITY</div><div aria-label="THE 100" class="hero-wordmark">THE <span>100</span></div><h1>עם מי אתם חושבים על הסוגיות <em>שאין להן תשובות פשוטות?</em></h1><p class="lead">כשאתם מובילים את תחום האנשים בארגון ושותפים להחלטות שמעצבות את עתידו, לא תמיד יש עם מי להתייעץ על הסוגיות המורכבות שמגיעות לשולחן ההנהלה. קהילת THE 100 יוצרת מרחב לחשיבה משותפת, לשיתוף בדילמות אמיתיות וללמידה מניסיונם של עמיתים שמתמודדים עם אתגרים דומים.</p><p class="support"><strong class="hero-support-heading">רשת עמיתים שאפשר להישען עליה.</strong> מעבר למפגשים, THE 100 מעניקה גישה לניסיון, לידע ולקשרים של מנהלות ומנהלים בכירים מארגונים ותעשיות שונות. מקום להתייעץ על החלטות מורכבות, להיחשף למה שקורה בארגונים אחרים ולהביא בחזרה לארגון רעיונות ונקודות מבט חדשות.</p><div class="actions"><button class="cta apply-trigger">אני רוצה להצטרף ל־THE 100</button></div><div class="hero-event-line"><div class="event-kicker">THE FIRST GATHERING · מפגש הפתיחה</div><div class="event-date">10 בפברואר 2027</div><div class="event-details">גוש דן</div><div class="event-foot">המיקום המדויק ייחשף למשתתפים שבוע לפני המפגש</div></div><div class="hero-council-proof"><div class="hero-proof-heading"><span class="eyebrow">FOUNDING COUNCIL</span><strong>חברי וחברות הוועד המייסד שותפים לעיצוב התכנים ולהובלת השיח</strong></div><div aria-label="שמונה חברי וחברות ועד מייסד ושני מקומות שמורים להרחבת הוועד" class="hero-faces"><div class="hero-face-item"><img alt="סיגל גיל מור" loading="eager" src="assets/council_08.webp" title="סיגל גיל מור"/><span class="mini-name">סיגל גיל מור</span></div><div class="hero-face-item"><img alt="אסנת תירוש" loading="eager" src="assets/council_02.webp?v=115" title="אסנת תירוש"/><span class="mini-name">אסנת תירוש</span></div><div class="hero-face-item"><img alt="גלית צוקר" loading="eager" src="assets/council_04.webp" title="גלית צוקר"/><span class="mini-name">גלית צוקר</span></div><div class="hero-face-item"><img alt="ליזה תבורי" loading="eager" src="assets/council_07.webp" title="ליזה תבורי"/><span class="mini-name">ליזה תבורי</span></div><div class="hero-face-item"><img alt="עמית אוברקוביץ׳" loading="eager" src="assets/council_09.webp" title="עמית אוברקוביץ׳"/><span class="mini-name">עמית אוברקוביץ׳</span></div><div class="hero-face-item"><img alt="גילי גרונר" loading="eager" src="assets/council_03.webp?v=11" title="גילי גרונר"/><span class="mini-name">גילי גרונר</span></div><div class="hero-face-item"><img alt="נטע לנגר לויתן" loading="eager" src="assets/council_05.webp" title="נטע לנגר לויתן"/><span class="mini-name">נטע לנגר לויתן</span></div><div class="hero-face-item"><img alt="אורית סטנטון" loading="eager" src="assets/council_01.webp" title="אורית סטנטון"/><span class="mini-name">אורית סטנטון</span></div><div aria-label="מקום שמור לחברת או חבר ועד מייסד נוספים" class="hero-face-item hero-face-pending"><span aria-hidden="true" class="pending-portrait">+</span></div><div aria-label="מקום שמור לחברת או חבר ועד מייסד נוספים" class="hero-face-item hero-face-pending"><span aria-hidden="true" class="pending-portrait">+</span></div></div><a href="#people">רוצים להכיר את הוועד המייסד?</a></div><div class="hero-stats"><div><b>100</b><span>מנהלות ומנהלי HR בכירים</span></div><div><b>06</b><span>מפגשי דגל בשנה</span></div><div><b>365</b><span>ימים של קשרים והתייעצות</span></div><div class="plus-stat"><b>+</b><span>למידה בתוך ארגונים</span></div></div></div></section>
 <section class="light" id="experience"><div class="wrap"><div class="kicker">01 / THE EXPERIENCE</div><h2>שישה מפגשים בשנה <em>ששווה לפנות להם את היומן.</em></h2><p class="intro">כל מפגש מוקדש לסוגיה משמעותית שמעסיקה הנהלות. נפגוש אנשים מעניינים מעולמות האסטרטגיה, הכלכלה, הטכנולוגיה והעסקים, נלמד מניסיונם של עמיתים ונפנה זמן גם לארוחה טובה ולהיכרות אישית. מפגשי THE 100 יתקיימו לפי כללי Chatham House.</p><div class="conversation-topics">
